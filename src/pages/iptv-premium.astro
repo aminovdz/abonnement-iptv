@@ -42,7 +42,7 @@ const productPremiumSchema = {
       "description": "Découvrez le meilleur abonnement IPTV Premium en France : infrastructure serveur dédiée 10 Gbps, streaming 4K Ultra HD à 60 FPS, technologie Anti-Freeze 9.8™, Replay 7 jours et lecteur offert.",
       "brand": {
         "@type": "Brand",
-        "name": "France IPTV"
+        "name": "Abonnement IPTV France"
       },
       "sku": `IPTV-PREMIUM-${currentYear}`,
       "mpn": "IPTV-FR-PREM-55",
@@ -60,7 +60,7 @@ const productPremiumSchema = {
         "priceCurrency": "EUR",
         "price": "55.00",
         "validFrom": `${currentYear}-01-01`,
-        "priceValidUntil": `${currentYear}-12-31`,
+        "priceValidUntil": `${currentYear + 1}-12-31`,
         "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/InStock",
         "seller": {
@@ -117,23 +117,6 @@ const productPremiumSchema = {
           "datePublished": "2026-02-05",
           "reviewRating": { "@type": "Rating", "ratingValue": "5" },
           "reviewBody": "Image d'une netteté incroyable en 4K réelle et son multicanal parfait. Zapping instantané et support WhatsApp très réactif."
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Accueil",
-          "item": "https://abonnement-iptv.cloud/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "IPTV Premium",
-          "item": "https://abonnement-iptv.cloud/iptv-premium/"
         }
       ]
     },
@@ -369,18 +352,18 @@ const whatsappTestUrl = "https://wa.me/213550592200?text=Bonjour%20!%20Je%20souh
 ---
 
 <Layout
-  title={`IPTV Premium France ${currentYear} — Serveurs Dédiés 10 Gbps & 4K 60 FPS`}
-  description="Découvrez l'expérience IPTV Premium n°1 en France : infrastructure 10 Gbps dédiée, streaming 4K Ultra HD à 60 FPS, technologie Anti-Freeze 9.8™ et lecteur offert."
+  title={`IPTV Premium France ${currentYear} — 4K Sans Coupure (55 €/an)`}
+  description="Abonnement IPTV Premium sans coupure en France : serveurs 10 Gbps, 4K UHD 60 FPS Anti-Freeze 9.8™, lecteur offert dès 55 €/an et essai 24h."
   canonicalURL="https://abonnement-iptv.cloud/iptv-premium/"
   schema={productPremiumSchema}
   keywords={[
     'iptv premium',
+    'premium iptv',
     'abonnement iptv premium',
+    'iptv premium sans coupure',
     'meilleur iptv premium',
     'iptv premium france',
     'serveur iptv premium 4k',
-    'iptv premium sans coupure',
-    'code iptv premium',
     'iptv premium 60 fps'
   ]}
 >

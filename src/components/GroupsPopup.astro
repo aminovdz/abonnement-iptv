@@ -111,30 +111,6 @@ const telegramChannelUrl = "https://t.me/castvera_com";
   const closeBtn = document.getElementById('close-groups-popup');
   const dismissBtn = document.getElementById('dismiss-groups-popup');
 
-  function isEligibleToShow(): boolean {
-    const lastShown = localStorage.getItem(STORAGE_KEY);
-    if (lastShown) {
-      const timePassed = Date.now() - parseInt(lastShown, 10);
-      if (timePassed < POPUP_COOLDOWN_MS) {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function showModal() {
-    if (!isEligibleToShow() || !modal) return;
-
-    modal.classList.remove('opacity-0', 'pointer-events-none');
-    modal.classList.add('opacity-100', 'pointer-events-auto');
-    const inner = modal.querySelector('div');
-    if (inner) {
-      inner.classList.remove('scale-95');
-      inner.classList.add('scale-100');
-    }
-    localStorage.setItem(STORAGE_KEY, Date.now().toString());
-  }
-
   function hideModal() {
     if (!modal) return;
     modal.classList.remove('opacity-100', 'pointer-events-auto');
@@ -147,11 +123,8 @@ const telegramChannelUrl = "https://t.me/castvera_com";
     localStorage.setItem(STORAGE_KEY, Date.now().toString());
   }
 
-  // Trigger after 18 seconds of page visit
-  setTimeout(() => {
-    showModal();
-  }, 18000);
-
+  // Disabled automatic timed full-screen modal to comply with Google Mobile Intrusive Interstitial guidelines.
+  // Users can join official WhatsApp & Telegram channels directly from the footer banner.
   if (closeBtn) closeBtn.addEventListener('click', hideModal);
   if (dismissBtn) dismissBtn.addEventListener('click', hideModal);
 </script>

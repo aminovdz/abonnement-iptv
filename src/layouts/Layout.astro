@@ -14,12 +14,13 @@ interface Props {
   noindex?: boolean;
   lang?: string;
   canonicalURL?: URL | string;
+  includeProductSchema?: boolean;
 }
 
 const currentYear = new Date().getFullYear();
 
 const {
-  title = `Abonnement IPTV France ${currentYear} — Streaming 4K/8K Sans Coupure`,
+  title = `Abonnement IPTV France ${currentYear} — Streaming 4K Sans Coupure`,
   description = "Abonnement IPTV France officiel : profitez d'un streaming stable en 4K/8K avec la technologie Anti-Freeze 9.8™. Sans engagement, compatible Smart TV connectées, clés 4K & boîtiers. Activation instantanée.",
   keywords,
   image = "/images/og-banner.webp",
@@ -30,11 +31,16 @@ const {
   noindex = false,
   lang = "fr",
   canonicalURL,
+  includeProductSchema = false,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const siteUrl = 'https://abonnement-iptv.cloud';
-const fullUrl = new URL(currentPath, siteUrl).toString();
+let normalizedPath = currentPath || '/';
+if (!normalizedPath.endsWith('/') && !normalizedPath.split('/').pop()?.includes('.')) {
+  normalizedPath = `${normalizedPath}/`;
+}
+const fullUrl = new URL(normalizedPath, siteUrl).toString();
 
 // Base Organization Schema (E-E-A-T & Google Knowledge Graph)
 const organizationSchema = {
@@ -43,12 +49,12 @@ const organizationSchema = {
   "@id": `${siteUrl}/#organization`,
   "name": "Abonnement IPTV France",
   "alternateName": "Abonnement IPTV Cloud France",
-  "url": siteUrl,
+  "url": `${siteUrl}/`,
   "logo": {
     "@type": "ImageObject",
-    "url": `${siteUrl}/favicon.svg`,
-    "width": 512,
-    "height": 512
+    "url": `${siteUrl}/images/og-banner.webp`,
+    "width": 1200,
+    "height": 630
   },
   "email": "contact@abonnement-iptv.cloud",
   "contactPoint": [
@@ -66,28 +72,41 @@ const organizationSchema = {
   ]
 };
 
-// Base Breadcrumbs Schema
+// Dynamic 2- or 3-Level Breadcrumbs Schema
+const breadcrumbItems: Array<{ "@type": string; position: number; name: string; item: string }> = [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": lang.startsWith('en') ? "Home" : "Accueil",
+    "item": `${siteUrl}/`
+  }
+];
+
+if (normalizedPath.startsWith('/guides/') && normalizedPath !== '/guides/') {
+  breadcrumbItems.push(
+    { "@type": "ListItem", "position": 2, "name": "Guides & Tutoriels", "item": `${siteUrl}/guides/` },
+    { "@type": "ListItem", "position": 3, "name": title.split('—')[0].trim(), "item": fullUrl }
+  );
+} else if (normalizedPath.startsWith('/compare/') && normalizedPath !== '/compare/') {
+  breadcrumbItems.push(
+    { "@type": "ListItem", "position": 2, "name": "Comparatifs IPTV", "item": `${siteUrl}/compare/` },
+    { "@type": "ListItem", "position": 3, "name": title.split('—')[0].trim(), "item": fullUrl }
+  );
+} else if (normalizedPath.startsWith('/locations/')) {
+  breadcrumbItems.push(
+    { "@type": "ListItem", "position": 2, "name": "Villes en France", "item": `${siteUrl}/#cities-list` },
+    { "@type": "ListItem", "position": 3, "name": title.split('—')[0].trim(), "item": fullUrl }
+  );
+} else if (normalizedPath !== '/') {
+  breadcrumbItems.push(
+    { "@type": "ListItem", "position": 2, "name": title.split('—')[0].trim(), "item": fullUrl }
+  );
+}
+
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Accueil",
-      "item": siteUrl
-    },
-    ...(currentPath !== '/' && currentPath !== ''
-      ? [
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": title.split('—')[0].trim(),
-            "item": fullUrl
-          }
-        ]
-      : [])
-  ]
+  "itemListElement": breadcrumbItems
 };
 
 // Verified French Customer Reviews for Google Rich Snippets
@@ -239,7 +258,7 @@ const productRatingSchema = {
         "price": "55.00",
         "priceCurrency": "EUR",
         "validFrom": `${currentYear}-01-01`,
-        "priceValidUntil": `${currentYear}-12-31`,
+        "priceValidUntil": `${currentYear + 1}-12-31`,
         "availability": "https://schema.org/InStock",
         "url": `${siteUrl}/#pricing`,
         "shippingDetails": defaultShippingDetails,
@@ -255,7 +274,7 @@ const productRatingSchema = {
         "price": "30.00",
         "priceCurrency": "EUR",
         "validFrom": `${currentYear}-01-01`,
-        "priceValidUntil": `${currentYear}-12-31`,
+        "priceValidUntil": `${currentYear + 1}-12-31`,
         "availability": "https://schema.org/InStock",
         "url": `${siteUrl}/#pricing`,
         "shippingDetails": defaultShippingDetails,
@@ -271,7 +290,7 @@ const productRatingSchema = {
         "price": "20.00",
         "priceCurrency": "EUR",
         "validFrom": `${currentYear}-01-01`,
-        "priceValidUntil": `${currentYear}-12-31`,
+        "priceValidUntil": `${currentYear + 1}-12-31`,
         "availability": "https://schema.org/InStock",
         "url": `${siteUrl}/#pricing`,
         "shippingDetails": defaultShippingDetails,
@@ -287,7 +306,7 @@ const productRatingSchema = {
         "price": "8.00",
         "priceCurrency": "EUR",
         "validFrom": `${currentYear}-01-01`,
-        "priceValidUntil": `${currentYear}-12-31`,
+        "priceValidUntil": `${currentYear + 1}-12-31`,
         "availability": "https://schema.org/InStock",
         "url": `${siteUrl}/#pricing`,
         "shippingDetails": defaultShippingDetails,
@@ -315,12 +334,13 @@ const productRatingSchema = {
       publishedTime={publishedTime}
       modifiedTime={modifiedTime}
       noindex={noindex}
+      lang={lang}
     />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-    {!schema && (
+    {includeProductSchema && !schema && (
       <script type="application/ld+json" set:html={JSON.stringify(productRatingSchema)} />
     )}
     {schema && (

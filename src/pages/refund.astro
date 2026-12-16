@@ -5,13 +5,12 @@ import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { Clock, ShieldCheck, CheckCircle2, MessageCircle, AlertTriangle } from 'lucide-astro';
 
-const currentYear = new Date().getFullYear();
 const whatsappRefundUrl = "https://wa.me/213550592200?text=Bonjour%21+Je+souhaite+faire+une+demande+concernant+la+garantie+de+remboursement+24h.";
 ---
 
 <Layout
-  title={`Politique de Remboursement 24 Heures — Abonnement IPTV France ${currentYear}`}
-  description="Consultez notre politique stricte de remboursement sous 24 heures. Garantie satisfait ou remboursé intégrale en cas d'insatisfaction technique dans les 24h suivant l'activation."
+  title={`Politique de Remboursement 24h — Abonnement IPTV France`}
+  description="Politique de remboursement sous 24 heures : garantie satisfait ou remboursé intégrale sur nos abonnements IPTV en cas d'insatisfaction."
   canonicalURL="https://abonnement-iptv.cloud/refund/"
 >
   <StickyHeader currentPath="/refund/" />

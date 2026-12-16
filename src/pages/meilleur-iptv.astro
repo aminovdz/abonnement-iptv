@@ -18,6 +18,20 @@ import {
 
 const comparisonsList = [
   {
+    name: "King IPTV",
+    slug: "abonnement-iptv-vs-king-iptv",
+    summary: "Service très recherché en France, mais souvent pénalisé par des clones non officiels, des tarifs variables et l'absence de lecteur offert.",
+    rating: "3.9/5",
+    ourAdvantage: "Prix fixe 55 €/an + Lecteur Premium Offert + Support 24/7"
+  },
+  {
+    name: "Premier IPTV",
+    slug: "abonnement-iptv-vs-premier-iptv",
+    summary: "Offre généraliste correcte en Full HD mais limitée sur les débits 4K 60 FPS lors des soirées européennes de football.",
+    rating: "3.8/5",
+    ourAdvantage: "Vraie 4K UHD 60 FPS + Anti-Freeze 9.8™ + Essai 24h"
+  },
+  {
     name: "AcheterIPTVPro",
     slug: "abonnement-iptv-vs-acheteriptvpro",
     summary: "Concurrent historique sur le marché français mais grevé par des prix élevés (75€+) et une absence de lecteur offert.",
@@ -68,22 +82,54 @@ const checklist = [
 
 const currentYear = new Date().getFullYear();
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": `Meilleur IPTV ${currentYear} — Comparatif des 5 Meilleurs Services en France`,
-  "description": `Comparatif indépendant et classement ${currentYear} des meilleurs services d'abonnement IPTV en France. Stabilité, prix, serveurs et qualité d'image.`,
-  "url": "https://abonnement-iptv.cloud/meilleur-iptv/"
-};
+const pageSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": `Meilleur IPTV ${currentYear} — Classement des Meilleures IPTV France`,
+    "description": `Quel est le meilleur IPTV en France en ${currentYear} ? Classement complet, comparatif prix/stabilité 4K Anti-Freeze et avis clients vérifiés.`,
+    "url": "https://abonnement-iptv.cloud/meilleur-iptv/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `Quel est le meilleur abonnement IPTV en France en ${currentYear} ?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En 2026, Abonnement IPTV France se classe n°1 grâce à ses serveurs dédiés 10 Gbps, sa technologie Anti-Freeze 9.8™, sa vraie qualité 4K 60 FPS et sa formule 12 mois à 55 € incluant le Lecteur Premium offert."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment reconnaître les meilleures IPTV France sans coupure ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Vérifiez 4 critères : l'existence d'un test 24h avant achat, la diffusion réelle en 60 FPS sur le sport, un support WhatsApp réactif en français et une garantie satisfait ou remboursé."
+        }
+      }
+    ]
+  }
+];
 ---
 
 <Layout
-  title={`Meilleur IPTV ${currentYear} — Comparatif des Meilleurs Abonnements IPTV en France`}
-  description={`Quel est le meilleur abonnement IPTV en France en ${currentYear} ? Comparatif des offres, prix, stabilité anti-freeze et avis vérifiés. Guide d'achat complet.`}
+  title={`Meilleur IPTV ${currentYear} — Classement & Comparatif France`}
+  description={`Quel est le meilleur IPTV en France en ${currentYear} ? Comparatif des meilleures IPTV France : prix, stabilité 4K Anti-Freeze, Smart TV et avis.`}
+  keywords={[
+    'meilleur iptv',
+    'meilleures iptv france',
+    'meilleur abonnement iptv',
+    'comparatif iptv france',
+    'classement iptv 2026',
+    'iptv sans coupure'
+  ]}
   canonicalURL="https://abonnement-iptv.cloud/meilleur-iptv/"
   schema={pageSchema}
 >
-  <StickyHeader />
+  <StickyHeader currentPath="/meilleur-iptv/" />
 
   <main id="main-content">
     

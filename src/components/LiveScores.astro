@@ -278,7 +278,7 @@ const carouselItems = [...featuredMatches, ...featuredMatches];
       >
         {carouselItems.map((match) => (
           <a
-            href={`/livescore?match=${match.id}`}
+            href={`/livescore/?match=${match.id}`}
             class="fixture-card shrink-0 w-[310px] sm:w-[350px] rounded-3xl bg-[#121422] border border-white/[0.08] hover:border-[#0055D4]/60 p-5 flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_10px_35px_rgba(0,85,212,0.3)] group cursor-pointer"
             data-match-card={match.id}
             title={`Ouvrir le Match Center : ${match.homeTeam} vs ${match.awayTeam}`}

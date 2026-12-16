@@ -142,17 +142,16 @@ const whatsappOfferUrl = "https://wa.me/213550592200?text=Bonjour%21+Je+souhaite
     }
   }
 
-  // Detect mouse leaving viewport at the top (Desktop exit intent)
-  document.addEventListener('mouseleave', (e) => {
-    if (e.clientY <= 10) {
-      showPopup();
-    }
-  });
-
-  // Mobile fallback: trigger after 45 seconds of browsing if eligible
-  setTimeout(() => {
-    showPopup();
-  }, 45000);
+  // Detect mouse leaving viewport at the top (Desktop exit intent only — no timed mobile interstitial)
+  const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isGuidePage = window.location.pathname.startsWith('/guides/');
+  if (isDesktop && !isGuidePage) {
+    document.addEventListener('mouseleave', (e) => {
+      if (e.clientY <= 10) {
+        showPopup();
+      }
+    });
+  }
 
   if (closeBtn) closeBtn.addEventListener('click', hidePopup);
   if (dismissBtn) dismissBtn.addEventListener('click', hidePopup);

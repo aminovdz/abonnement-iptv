@@ -1,0 +1,5 @@
+# Permanent 301 redirects for retired duplicate landing pages
+/landing-v2/ / 301
+/landing-v2 / 301
+/landing-v3/ /iptv-premium/ 301
+/landing-v3 /iptv-premium/ 301

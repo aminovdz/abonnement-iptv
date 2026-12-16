@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-# Sitemaps
+# Sitemap
 Sitemap: https://abonnement-iptv.cloud/sitemap-index.xml
-Sitemap: https://abonnement-iptv.cloud/sitemap-0.xml
+

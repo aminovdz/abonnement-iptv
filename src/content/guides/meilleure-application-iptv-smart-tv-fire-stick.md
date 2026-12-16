@@ -1,8 +1,8 @@
 ---
-title: "Meilleure Application IPTV 2026 : Top 5 pour Smart TV et Boîtiers Multimédias"
-description: "Comparatif indépendant des meilleures applications IPTV en France : TiviMate, IBO Player, IPTV Smarters Pro. Guide d'installation pas-à-pas sur vos écrans."
+title: "Application IPTV 2026 : Top 5 Smart TV, Android & Fire TV"
+description: "Comparatif des meilleures applications IPTV 2026 (TiviMate, IBO Player, Smarters Pro) pour Smart TV Samsung, LG et Android TV + tutoriels complets."
 pubDate: 2026-01-25
-updatedDate: 2026-02-14
+updatedDate: 2026-12-16
 author: "Julien Giraud — Spécialiste Matériel & Home Cinéma"
 image: "/images/apps-iptv-guide.webp"
 imageAlt: "Meilleure application IPTV pour Smart TV connectées et boîtiers multimédias 4K"

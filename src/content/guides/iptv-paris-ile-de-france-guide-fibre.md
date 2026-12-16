@@ -1,8 +1,8 @@
 ---
-title: "IPTV Paris & Île-de-France : Guide Complet de Connexion Fibre et Streaming 4K"
-description: "Comment profiter du meilleur abonnement IPTV à Paris et en Île-de-France ? Serveurs locaux TH2 et Equinix, latence ultra-faible de 5 ms, 4K 60 FPS sans coupure."
+title: "IPTV Paris & Île-de-France : Guide Fibre & 4K 60 FPS"
+description: "Optimisez votre connexion fibre pour l'IPTV à Paris et en Île-de-France : nœuds TH2 et Equinix, latence 5 ms et streaming 4K 60 FPS sans coupure."
 pubDate: 2026-10-18
-updatedDate: 2026-10-19
+updatedDate: 2026-12-16
 author: "Julien Delorme — Consultant Télécoms & Réseaux Grand Paris"
 image: "/images/guide-iptv-paris-ile-de-france.webp"
 imageAlt: "Téléviseur 4K haute fidélité dans un salon parisien diffusant un flux IPTV"

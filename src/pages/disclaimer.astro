@@ -4,13 +4,11 @@ import StickyHeader from '../components/StickyHeader.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { AlertCircle } from 'lucide-astro';
-
-const currentYear = new Date().getFullYear();
 ---
 
 <Layout
-  title={`Mentions Légales & Avertissement — Abonnement IPTV France ${currentYear}`}
-  description="Mentions légales, avertissement de non-affiliation et statut de distribution indépendant pour Abonnement IPTV France. Informations techniques et juridiques conformes."
+  title={`Mentions Légales & Avertissement — Abonnement IPTV`}
+  description="Mentions légales et avertissement de non-affiliation d'Abonnement IPTV France. Statut de distributeur indépendant et informations juridiques."
   canonicalURL="https://abonnement-iptv.cloud/disclaimer/"
 >
   <StickyHeader currentPath="/disclaimer/" />

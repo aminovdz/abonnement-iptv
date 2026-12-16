@@ -3,22 +3,36 @@ import { Tv, Sparkles, MessageCircle, Menu, X, ArrowRight } from 'lucide-astro';
 
 interface Props {
   currentPath?: string;
+  lang?: 'fr' | 'en';
 }
 
-const { currentPath = Astro.url.pathname } = Astro.props;
+const { currentPath = Astro.url.pathname, lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
 
-const navLinks = [
-  { name: 'Accueil', href: '/' },
-  { name: 'IPTV Premium', href: '/iptv-premium/' },
-  { name: 'Match Center', href: '/livescore/' },
-  { name: 'Avantages', href: '/#features' },
-  { name: 'Tarifs', href: '/#pricing' },
-  { name: 'Abonnement 12 Mois', href: '/abonnement-iptv-12-mois/' },
-  { name: 'Guides & Blog', href: '/guides/' },
-  { name: 'Contact', href: '/contact/' }
-];
+const navLinks = isEn
+  ? [
+      { name: 'French IPTV', href: '/french-iptv/' },
+      { name: 'Home (FR)', href: '/' },
+      { name: 'IPTV Premium', href: '/iptv-premium/' },
+      { name: '12-Month Deal', href: '/abonnement-iptv-12-mois/' },
+      { name: 'Best IPTV', href: '/meilleur-iptv/' },
+      { name: 'Guides', href: '/guides/' },
+      { name: 'Contact', href: '/contact/' }
+    ]
+  : [
+      { name: 'Accueil', href: '/' },
+      { name: 'IPTV Premium', href: '/iptv-premium/' },
+      { name: '12 Mois', href: '/abonnement-iptv-12-mois/' },
+      { name: 'Meilleur IPTV', href: '/meilleur-iptv/' },
+      { name: 'Match Center', href: '/livescore/' },
+      { name: 'Tarifs', href: '/#pricing' },
+      { name: 'Guides & Blog', href: '/guides/' },
+      { name: 'Contact', href: '/contact/' }
+    ];
 
-const whatsappUrl = "https://wa.me/213550592200?text=Bonjour%21+Je+souhaite+tester+gratuitement+votre+abonnement+IPTV+pendant+24h.";
+const whatsappUrl = isEn
+  ? "https://wa.me/213550592200?text=Hello%21+I+would+like+to+request+a+free+24h+French+IPTV+trial."
+  : "https://wa.me/213550592200?text=Bonjour%21+Je+souhaite+tester+gratuitement+votre+abonnement+IPTV+pendant+24h.";
 ---
 
 <header class="sticky top-0 z-50 w-full transition-all duration-300 bg-[#090A10]/95 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
@@ -26,13 +40,17 @@ const whatsappUrl = "https://wa.me/213550592200?text=Bonjour%21+Je+souhaite+test
   <div class="bg-gradient-to-r from-[#0055D4]/20 via-[#DC2626]/20 to-[#0055D4]/20 border-b border-[#0055D4]/30 text-center py-1.5 px-4 text-xs font-medium text-gray-200">
     <div class="flex items-center justify-center gap-2 max-w-7xl mx-auto flex-wrap sm:flex-nowrap">
       <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-[#0055D4] text-white uppercase tracking-wider">
-        Offre Spéciale France
+        {isEn ? 'Special Worldwide Deal' : 'Offre Spéciale France'}
       </span>
       <span class="text-gray-200 text-[11px] sm:text-xs">
-        Formule 12 Mois + Lecteur Premium inclus pour seulement <strong class="text-white font-bold">55 €</strong> (soit ~4,58 €/mois) · Activation instantanée 24/7 !
+        {isEn ? (
+          <>12-Month French IPTV + Free Premium Player for only <strong class="text-white font-bold">55 €</strong> (~4.58 €/mo) · Instant 24/7 activation!</>
+        ) : (
+          <>Formule 12 Mois + Lecteur Premium inclus pour seulement <strong class="text-white font-bold">55 €</strong> (soit ~4,58 €/mois) · Activation instantanée 24/7 !</>
+        )}
       </span>
-      <a href="/#pricing" class="inline-flex items-center gap-1 text-[#60A5FA] hover:text-white hover:underline font-semibold ml-1 text-xs">
-        Voir les offres <ArrowRight class="w-3 h-3" />
+      <a href={isEn ? '#pricing' : '/#pricing'} class="inline-flex items-center gap-1 text-[#60A5FA] hover:text-white hover:underline font-semibold ml-1 text-xs">
+        {isEn ? 'View Plans' : 'Voir les offres'} <ArrowRight class="w-3 h-3" />
       </a>
     </div>
   </div>
@@ -87,7 +105,7 @@ const whatsappUrl = "https://wa.me/213550592200?text=Bonjour%21+Je+souhaite+test
           aria-label="Contacter le support WhatsApp et demander un essai"
         >
           <MessageCircle class="w-4 h-4 text-emerald-300" />
-          <span>Essai 24h Gratuit</span>
+          <span>{isEn ? 'Free 24h Trial' : 'Essai 24h Gratuit'}</span>
         </a>
       </div>
 

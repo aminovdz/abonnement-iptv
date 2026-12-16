@@ -35,7 +35,7 @@ const product12mSchema = {
   "description": "Formule annuelle 12 mois d'abonnement IPTV en France à 55 € (soit ~4,16 €/mois) incluant la licence Lecteur Premium offerte. Streaming stable 4K 60 FPS Anti-Freeze 9.8™.",
   "brand": {
     "@type": "Brand",
-    "name": "France IPTV"
+    "name": "Abonnement IPTV France"
   },
   "sku": `IPTV-12M-${currentYear}`,
   "mpn": "IPTV-FR-12M-55",
@@ -53,7 +53,7 @@ const product12mSchema = {
     "priceCurrency": "EUR",
     "price": "55.00",
     "validFrom": `${currentYear}-01-01`,
-    "priceValidUntil": `${currentYear}-12-31`,
+    "priceValidUntil": `${currentYear + 1}-12-31`,
     "itemCondition": "https://schema.org/NewCondition",
     "availability": "https://schema.org/InStock",
     "seller": {
@@ -137,17 +137,17 @@ const whatsapp12mUrl = "https://wa.me/213550592200?text=Bonjour%20!%20Je%20souha
 ---
 
 <Layout
-  title="Abonnement IPTV 12 Mois — 55 €/an (Meilleure Vente) + Lecteur Premium Offert"
-  description="Souscrivez à la formule 12 Mois à 55 € (soit ~4,16 €/mois) avec Lecteur Premium inclus offert. Streaming 4K 60 FPS Anti-Freeze 9.8™, activation en 2 min par WhatsApp et garantie 24h."
+  title={`Abonnement IPTV 12 Mois (${currentYear}) — 55 €/an + Lecteur Offert`}
+  description="IPTV abonnement 12 mois à 55 € (~4,58 €/mois) avec Lecteur Premium offert. Compatible Smart TV, 4K 60 FPS Anti-Freeze 9.8™, activation 2 min."
   canonicalURL="https://abonnement-iptv.cloud/abonnement-iptv-12-mois/"
   schema={product12mSchema}
   keywords={[
     'abonnement iptv 12 mois',
+    'iptv abonnement 12 mois',
+    'abonnement iptv 12 mois smart tv',
     'iptv 12 mois 55 euros',
     'abonnement iptv annuel',
-    'meilleur abonnement iptv france',
-    'iptv 1 an lecteur offert',
-    'iptv 4k 60fps anti freeze'
+    'meilleur abonnement iptv france'
   ]}
 >
   <StickyHeader currentPath="/abonnement-iptv-12-mois/" />
@@ -187,7 +187,7 @@ const whatsapp12mUrl = "https://wa.me/213550592200?text=Bonjour%20!%20Je%20souha
             </h1>
 
             <p class="text-base sm:text-lg text-gray-300 font-normal leading-relaxed mb-6">
-              Profitez d'une année complète de divertissement sans restriction pour seulement <strong>~4,16 € par mois</strong>. Vos retransmissions sportives, cinémas et séries en Ultra Haute Définition 4K à 60 FPS avec notre technologie exclusive Anti-Freeze 9.8™.
+              Profitez d'un <strong>IPTV abonnement 12 mois</strong> complet sur Smart TV, Android TV, Fire Stick et mobile pour seulement <strong>~4,58 € par mois</strong>. Vos retransmissions sportives, cinémas et séries en Ultra Haute Définition 4K à 60 FPS avec notre technologie exclusive Anti-Freeze 9.8™.
             </p>
 
             <!-- Price Highlight Box -->
@@ -196,7 +196,7 @@ const whatsapp12mUrl = "https://wa.me/213550592200?text=Bonjour%20!%20Je%20souha
                 <span class="text-4xl sm:text-5xl font-black text-white font-mono">55 €</span>
                 <span class="text-sm font-semibold text-gray-400">/ an complet</span>
                 <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold">
-                  Soit ~4,16 € / mois seulement
+                  Soit ~4,58 € / mois seulement
                 </span>
               </div>
               <p class="text-xs text-gray-300 flex items-center gap-2">
@@ -503,7 +503,10 @@ const whatsapp12mUrl = "https://wa.me/213550592200?text=Bonjour%20!%20Je%20souha
             />
             <div class="p-5">
               <h3 class="text-base font-bold text-white mb-1">Smart TV Connectées</h3>
-              <p class="text-xs text-gray-400">Téléviseurs connectés récents avec applications intégrées.</p>
+              <p class="text-xs text-gray-400 mb-3">Samsung Tizen, LG webOS & Android TV avec lecteur offert.</p>
+              <a href="/guides/abonnement-iptv-12-mois-smart-tv/" class="text-xs font-bold text-[#60A5FA] hover:text-white transition-colors">
+                Guide Smart TV 12 Mois ›
+              </a>
             </div>
           </div>
 

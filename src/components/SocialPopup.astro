@@ -5,7 +5,7 @@ import { CheckCircle2, X, Zap } from 'lucide-astro';
 <aside
   id="social-proof-toast"
   aria-live="polite"
-  class="fixed bottom-5 left-5 z-40 max-w-sm w-full transition-all duration-500 ease-out transform translate-y-32 opacity-0 pointer-events-none"
+  class="hidden md:block fixed bottom-5 left-5 z-40 max-w-sm w-full transition-all duration-500 ease-out transform translate-y-32 opacity-0 pointer-events-none"
 >
   <div class="relative overflow-hidden rounded-2xl bg-[#11121C]/95 backdrop-blur-xl border border-white/[0.1] p-4 shadow-2xl shadow-black/80 flex items-start gap-3 pointer-events-auto">
     <!-- Indicator icon -->
@@ -103,13 +103,13 @@ import { CheckCircle2, X, Zap } from 'lucide-astro';
     toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
   }
 
-  // Initial trigger after 8 seconds, then interval every 22 seconds
-  setTimeout(() => {
-    showToast();
-    setInterval(() => {
+  // Show discreetly on desktop commercial pages only (once per session, not on guides)
+  const isGuide = window.location.pathname.startsWith('/guides/');
+  if (!isGuide && window.innerWidth >= 768) {
+    setTimeout(() => {
       showToast();
-    }, 22000);
-  }, 8000);
+    }, 18000);
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener('click', () => {

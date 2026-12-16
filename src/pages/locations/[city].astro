@@ -1,10 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
-import FeatureGrid from '../../components/FeatureGrid.astro';
 import PricingCard from '../../components/PricingCard.astro';
-import ProcessSteps from '../../components/ProcessSteps.astro';
-import SupportedDevices from '../../components/SupportedDevices.astro';
 import CTASection from '../../components/CTASection.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
@@ -37,8 +34,8 @@ export async function getStaticPaths() {
       latency: "6 ms",
       isps: "Fibre optique ultra-rapide (1 à 8 Gb/s), box internet opérateurs et 4G/5G",
       localDetails: "À Paris et en petite couronne, profitez d'une interconnexion directe avec les serveurs parisiens. Suivez les soirées de Ligue des Champions et les chocs du PSG au Parc des Princes avec un débit 4K 60FPS sans aucun lag.",
-      metaTitle: "Abonnement IPTV Paris (75) — Streaming 4K Sans Coupure & Anti-Freeze",
-      metaDescription: "Meilleur abonnement IPTV à Paris et en Île-de-France. Chaînes directes 4K UHD 60FPS, Ligue 1, sports et cinéma. Compatible box internet fibre, Smart TV connectées et boîtiers 4K. Test 24h."
+      metaTitle: "Abonnement IPTV Paris (75) — 4K Sans Coupure Anti-Freeze",
+      metaDescription: "Meilleur abonnement IPTV à Paris et Île-de-France : 4K UHD 60 FPS, Ligue 1 et cinéma sur box fibre et Smart TV. Essai 24h et activation 2 min."
     },
     {
       name: "Marseille",
@@ -52,8 +49,8 @@ export async function getStaticPaths() {
       latency: "7 ms",
       isps: "Fibre optique très haut débit, box internet opérateurs et 4G/5G",
       localDetails: "Idéal pour les soirs d'ambiance au Vélodrome ! Grâce à nos relais dans les datacenters sous-marins marseillais, les flux des matchs de l'OM restent parfaitement stables même en pleine affluence.",
-      metaTitle: "Abonnement IPTV Marseille (13) — Serveurs Rapides & Ligue 1 en Direct",
-      metaDescription: "Abonnement IPTV à Marseille et région PACA. Zéro coupure pendant les matchs de l'OM, serveurs locaux 10 Gbps, qualité 4K UHD. Assistance WhatsApp 24/7."
+      metaTitle: "Abonnement IPTV Marseille (13) — 4K & Ligue 1 en Direct",
+      metaDescription: "Abonnement IPTV à Marseille et PACA : zéro coupure pendant les matchs de l'OM, serveurs 10 Gbps, qualité 4K UHD et assistance WhatsApp 24/7."
     },
     {
       name: "Lyon",
@@ -82,8 +79,8 @@ export async function getStaticPaths() {
       latency: "9 ms",
       isps: "Fibre optique très haut débit, box internet opérateurs et 4G/5G",
       localDetails: "La ville rose vibre pour le rugby ! Ne manquez aucune rencontre du Stade Toulousain en Top 14 ni les matchs du TFC avec nos flux Ultra HD optimisés pour le grand Sud-Ouest.",
-      metaTitle: "Abonnement IPTV Toulouse (31) — Top 14 Rugby & Football 4K",
-      metaDescription: "Profitez de l'IPTV à Toulouse avec une qualité 4K sans coupure. Tous les matchs du Stade Toulousain et Ligue 1 en direct. Compatible Smart TV connectées, clés multimédias 4K et boîtiers."
+      metaTitle: "Abonnement IPTV Toulouse (31) — Top 14 Rugby & Foot 4K",
+      metaDescription: "Abonnement IPTV à Toulouse en 4K sans coupure : matchs du Stade Toulousain et Ligue 1 en direct sur Smart TV et boîtiers 4K dès 55 €/an."
     },
     {
       name: "Nice",
@@ -142,8 +139,8 @@ export async function getStaticPaths() {
       latency: "9 ms",
       isps: "Fibre optique très haut débit, box internet opérateurs et 4G/5G",
       localDetails: "Que vous suiviez le MHSC à la Mosson ou le MHR en Top 14, nos serveurs dédiés vous assurent un zapping sous la seconde et une clarté d'image 60 FPS sans buffering.",
-      metaTitle: "Abonnement IPTV Montpellier (34) — Streaming Haute Vitesse en Occitanie",
-      metaDescription: "Abonnement IPTV à Montpellier. Débit garanti sur la fibre, Anti-Freeze 9.8™ et support WhatsApp dédié. Regardez tous vos matchs en direct."
+      metaTitle: "Abonnement IPTV Montpellier (34) — 4K Fibre en Occitanie",
+      metaDescription: "Abonnement IPTV à Montpellier : débit garanti sur fibre, Anti-Freeze 9.8™ et support WhatsApp dédié. Regardez vos matchs et films en 4K."
     },
     {
       name: "Bordeaux",
@@ -157,8 +154,8 @@ export async function getStaticPaths() {
       latency: "8 ms",
       isps: "Fibre optique très haut débit, box internet opérateurs et 4G/5G",
       localDetails: "Vivez l'émotion du rugby avec l'UBB à Chaban-Delmas et les grandes soirées sportives en direct 4K. Des serveurs optimisés pour les connexions fibre de Nouvelle-Aquitaine.",
-      metaTitle: "Abonnement IPTV Bordeaux (33) — Rugby UBB, Football & 4K Stable",
-      metaDescription: "Abonnement IPTV Premium à Bordeaux et en Gironde. Fluidité 60 FPS, Replay 7 jours et lecteur offert avec le forfait 12 mois à 55 €. Activation immédiate."
+      metaTitle: "Abonnement IPTV Bordeaux (33) — Rugby UBB & 4K Stable",
+      metaDescription: "Abonnement IPTV Premium à Bordeaux et Gironde : 60 FPS fluide, Replay 7j et lecteur offert avec le forfait 12 mois à 55 €. Activation rapide."
     },
     {
       name: "Lille",
@@ -172,8 +169,8 @@ export async function getStaticPaths() {
       latency: "6 ms",
       isps: "Fibre optique très haut débit, box internet opérateurs et 4G/5G",
       localDetails: "Dans la métropole lilloise et les Hauts-de-France, savourez les exploits du LOSC en Ligue 1 et en Europe sans décalage ni coupure grâce à notre liaison directe avec les serveurs du Nord.",
-      metaTitle: "Abonnement IPTV Lille (59) — Streaming LOSC & Ligue 1 4K Hauts-de-France",
-      metaDescription: "Meilleur abonnement IPTV à Lille et dans les Hauts-de-France. Serveurs très haute vitesse, 4K UHD, Anti-Freeze garanti. Essai et assistance 24/7."
+      metaTitle: "Abonnement IPTV Lille (59) — LOSC & Ligue 1 en 4K UHD",
+      metaDescription: "Meilleur abonnement IPTV à Lille et Hauts-de-France : serveurs très haute vitesse, 4K UHD, Anti-Freeze 9.8™ et support WhatsApp 24/7."
     }
   ];
 
@@ -184,71 +181,6 @@ export async function getStaticPaths() {
 }
 
 const { city } = Astro.props;
-
-// LocalBusiness JSON-LD Schema
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": `France IPTV ${city.name} — Service d'Abonnement IPTV Premium`,
-  "image": "https://abonnement-iptv.cloud/images/hero-bg.webp",
-  "url": `https://abonnement-iptv.cloud/locations/${city.slug}/`,
-  "telephone": "+213550592200",
-  "priceRange": "8€ - 55€",
-  "description": `Fournisseur d'abonnement IPTV haute performance à ${city.name} (${city.region}). Serveurs locaux fibre 10 Gbps, anti-freeze et support 24/7 en français.`,
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": city.name,
-    "addressRegion": city.region,
-    "postalCode": city.postalCode,
-    "addressCountry": "FR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": city.coordinates.latitude,
-    "longitude": city.coordinates.longitude
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": city.name
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": city.region
-    },
-    {
-      "@type": "Country",
-      "name": "France"
-    }
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.94",
-    "reviewCount": "1840",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "review": [
-    {
-      "@type": "Review",
-      "author": { "@type": "Person", "name": "Julien Delorme" },
-      "datePublished": "2026-08-28",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": "5",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "reviewBody": `Excellente qualité de flux à ${city.name}. Zéro coupure pendant la Ligue 1 et activation très rapide.`
-    }
-  ]
-};
 
 const localFaqs = [
   {
@@ -268,13 +200,47 @@ const localFaqs = [
     a: `Nos tarifs sont transparents : l'abonnement 12 Mois est à 55 € (soit ~4,58 €/mois) avec une application Lecteur Premium offerte. Nous proposons également les formules 6 Mois (30 €), 3 Mois (20 €) et 1 Mois (8 €), toutes sans engagement.`
   }
 ];
+
+// Service + FAQPage Schema (Google-compliant for digital streaming service without physical storefront)
+const cityServiceSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": `Abonnement IPTV ${city.name} — Streaming 4K Sans Coupure`,
+    "serviceType": "IPTV Streaming Service",
+    "url": `https://abonnement-iptv.cloud/locations/${city.slug}/`,
+    "description": `Fournisseur d'abonnement IPTV haute performance à ${city.name} (${city.region}). Serveurs interconnectés (${city.datacenterHub}), anti-freeze et support 24/7 en français.`,
+    "provider": {
+      "@type": "Organization",
+      "name": "Abonnement IPTV France",
+      "url": "https://abonnement-iptv.cloud/"
+    },
+    "areaServed": [
+      { "@type": "City", "name": city.name },
+      { "@type": "AdministrativeArea", "name": city.region },
+      { "@type": "Country", "name": "France" }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": localFaqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  }
+];
 ---
 
 <Layout
   title={city.metaTitle}
   description={city.metaDescription}
   canonicalURL={`https://abonnement-iptv.cloud/locations/${city.slug}/`}
-  schema={localBusinessSchema}
+  schema={cityServiceSchema}
 >
   <StickyHeader />
 
@@ -344,7 +310,7 @@ const localFaqs = [
               </a>
 
               <a
-                href="https://wa.me/213550592200?text=Bonjour,%20je%20souhaite%20un%20test%20ou%20un%20abonnement%20IPTV%20pour%20la%20ville%20de%20"
+                href={`https://wa.me/213550592200?text=${encodeURIComponent(`Bonjour, je souhaite un test ou un abonnement IPTV pour la ville de ${city.name}.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#151726] hover:bg-[#1B1E30] text-gray-200 border border-white/10 font-bold text-sm hover:border-[#25D366]/40 transition-all text-center"
@@ -446,17 +412,36 @@ const localFaqs = [
       </div>
     </section>
 
-    <!-- Core Features Grid -->
-    <FeatureGrid />
+    <!-- Local Technical & Useful Links Section (Unique per City — Replaces Boilerplate Clones) -->
+    <section class="py-16 bg-[#0A0B14] border-b border-white/[0.06]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-[#111322] border border-white/[0.08] p-6 sm:p-10">
+          <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+            Pourquoi Choisir Notre Réseau Fibre à {city.name} ({city.postalCode}) ?
+          </h2>
+          <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+            Dans une métropole de {city.population} comme {city.name}, la saturation des routes internationales aux heures de pointe (20h45–23h00) est la cause principale des coupures sur les services bas de gamme. En acheminant vos flux directement via <strong>{city.datacenterHub}</strong> avec une latence moyenne de <strong>{city.latency}</strong>, nos abonnés en {city.region} profitent d'une image 4K 60 FPS irréprochable sur toutes les box fibre ({city.isps}), y compris pendant les grandes affiches de <strong>{city.localClub}</strong>.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/[0.06]">
+            <a href="/abonnement-iptv-12-mois/" class="p-4 rounded-xl bg-[#090A12] border border-white/[0.06] hover:border-[#0055D4]/50 transition-colors">
+              <div class="text-xs font-bold text-[#60A5FA] uppercase mb-1">Forfait Annuel</div>
+              <div class="text-sm font-bold text-white">Abonnement IPTV 12 Mois (55 €) ›</div>
+            </a>
+            <a href="/iptv-premium/" class="p-4 rounded-xl bg-[#090A12] border border-white/[0.06] hover:border-[#0055D4]/50 transition-colors">
+              <div class="text-xs font-bold text-emerald-400 uppercase mb-1">Serveurs 10 Gbps</div>
+              <div class="text-sm font-bold text-white">Découvrir IPTV Premium 4K ›</div>
+            </a>
+            <a href="/guides/meilleure-application-iptv-smart-tv-fire-stick/" class="p-4 rounded-xl bg-[#090A12] border border-white/[0.06] hover:border-[#0055D4]/50 transition-colors">
+              <div class="text-xs font-bold text-amber-400 uppercase mb-1">Tutoriel Smart TV</div>
+              <div class="text-sm font-bold text-white">Meilleure Application IPTV ›</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Pricing Card (12 Months 55€ prominently first) -->
     <PricingCard />
-
-    <!-- Process Steps -->
-    <ProcessSteps />
-
-    <!-- Supported Devices -->
-    <SupportedDevices />
 
     <!-- Local City FAQs -->
     <section class="py-20 md:py-28 bg-[#090A14] border-t border-white/[0.06]" aria-labelledby="local-faq-title">

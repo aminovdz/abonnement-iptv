@@ -1,6 +1,12 @@
 ---
 import { Tv, Mail, MessageCircle, Send, MapPin, Lock, ExternalLink } from 'lucide-astro';
 
+interface Props {
+  lang?: 'fr' | 'en';
+}
+
+const { lang = 'fr' } = Astro.props;
+const isEn = lang === 'en';
 const currentYear = new Date().getFullYear();
 
 const cities = [
@@ -16,28 +22,42 @@ const cities = [
   { name: 'Lille', slug: 'lille', region: 'Hauts-de-France' }
 ];
 
-const quickLinks = [
-  { name: 'Accueil', href: '/' },
-  { name: 'IPTV Premium (4K 60 FPS)', href: '/iptv-premium/' },
-  { name: 'Match Center (Scores en Direct)', href: '/livescore/' },
-  { name: 'Formule 12 Mois (Bestseller)', href: '/abonnement-iptv-12-mois/' },
-  { name: 'French IPTV (Worldwide)', href: '/french-iptv/' },
-  { name: 'Grille Tarifaire', href: '/#pricing' },
-  { name: 'Programme Parrainage', href: '/referral/' },
-  { name: 'Contact & Support', href: '/contact/' }
-];
+const quickLinks = isEn
+  ? [
+      { name: 'French IPTV (Worldwide)', href: '/french-iptv/' },
+      { name: 'Home (France)', href: '/' },
+      { name: 'IPTV Premium (4K 60 FPS)', href: '/iptv-premium/' },
+      { name: '12-Month Plan (55 €/yr)', href: '/abonnement-iptv-12-mois/' },
+      { name: 'Best IPTV Comparison', href: '/meilleur-iptv/' },
+      { name: 'Live Match Center', href: '/livescore/' },
+      { name: 'Referral Program', href: '/referral/' },
+      { name: 'Contact & Support', href: '/contact/' }
+    ]
+  : [
+      { name: 'Accueil', href: '/' },
+      { name: 'Meilleur IPTV 2026 (Comparatif)', href: '/meilleur-iptv/' },
+      { name: 'IPTV Premium (4K 60 FPS)', href: '/iptv-premium/' },
+      { name: 'Abonnement IPTV 12 Mois', href: '/abonnement-iptv-12-mois/' },
+      { name: 'Match Center (Scores Direct)', href: '/livescore/' },
+      { name: 'French IPTV (Worldwide)', href: '/french-iptv/' },
+      { name: 'Programme Parrainage', href: '/referral/' },
+      { name: 'Contact & Support', href: '/contact/' }
+    ];
 
 const comparisonLinks = [
+  { name: 'Meilleur IPTV France (Top Comparatif)', href: '/meilleur-iptv/' },
+  { name: 'Abonnement IPTV vs King IPTV', href: '/compare/abonnement-iptv-vs-king-iptv/' },
+  { name: 'Abonnement IPTV vs Premier IPTV', href: '/compare/abonnement-iptv-vs-premier-iptv/' },
   { name: 'Abonnement IPTV vs AcheterIPTVPro', href: '/compare/abonnement-iptv-vs-acheteriptvpro/' },
-  { name: 'Abonnement IPTV vs AbonnementsIPTV-Premium', href: '/compare/abonnement-iptv-vs-abonnementsiptv-premium/' },
-  { name: 'Abonnement IPTV vs IPTV-PremiumFrance', href: '/compare/abonnement-iptv-vs-iptv-premiumfrance/' },
-  { name: 'Abonnement IPTV vs Bouquets TV Traditionnels', href: '/compare/abonnement-iptv-vs-cable-traditionnel/' }
+  { name: 'Abonnement IPTV vs Câble Traditionnel', href: '/compare/abonnement-iptv-vs-cable-traditionnel/' },
+  { name: 'Tous nos Comparatifs Face-à-Face', href: '/compare/' }
 ];
 
 const guidesLinks = [
-  { name: 'Comment Regarder la Ligue 1 en Direct 4K', href: '/guides/comment-regarder-la-ligue-1-en-direct/' },
-  { name: 'L\'IPTV est-il légal en France ? Ce que dit la loi', href: '/guides/iptv-est-il-legal-en-france/' },
-  { name: 'Meilleure application IPTV pour Smart TV', href: '/guides/meilleure-application-iptv-smart-tv-fire-stick/' },
+  { name: 'Application IPTV 2026 : Top 5 Smart TV', href: '/guides/meilleure-application-iptv-smart-tv-fire-stick/' },
+  { name: 'Abonnement IPTV 12 Mois Smart TV', href: '/guides/abonnement-iptv-12-mois-smart-tv/' },
+  { name: 'IPTV 4K UHD 60 FPS : Guide Complet', href: '/guides/iptv-uhd-4k-60fps-france/' },
+  { name: 'Renouvellement Abonnement IPTV', href: '/guides/renouvellement-abonnement-iptv/' },
   { name: 'Tous les Guides & Tutoriels', href: '/guides/' }
 ];
 
@@ -109,7 +129,9 @@ const legalLinks = [
         </a>
         
         <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6 max-w-sm">
-          Votre référence en France pour le streaming haute définition en 4K Ultra HD. Infrastructure serveur haut débit, technologie Anti-Freeze 9.8™ et support technique en direct.
+          {isEn
+            ? "Your trusted French IPTV streaming service in 4K Ultra HD worldwide. High-speed European CDN infrastructure, Anti-Freeze 9.8™ technology and 24/7 live WhatsApp support."
+            : "Votre référence en France pour le streaming haute définition en 4K Ultra HD. Infrastructure serveur haut débit, technologie Anti-Freeze 9.8™ et support technique en direct."}
         </p>
 
         <!-- Direct Contact Points -->

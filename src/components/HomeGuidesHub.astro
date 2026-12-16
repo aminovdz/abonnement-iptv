@@ -1,0 +1,99 @@
+---
+import { BookOpen, ArrowRight, Sparkles, Tv, ShieldCheck, RefreshCw, Zap, Trophy } from 'lucide-astro';
+
+const featuredResources = [
+  {
+    title: "Application IPTV 2026 : Top 5 Smart TV & Android",
+    desc: "Comparatif TiviMate, IBO Player et IPTV Smarters Pro avec tutoriels d'installation complets.",
+    href: "/guides/meilleure-application-iptv-smart-tv-fire-stick/",
+    badge: "Tutoriel Apps",
+    icon: Tv
+  },
+  {
+    title: "Abonnement IPTV 12 Mois Smart TV (Samsung & LG)",
+    desc: "Configurez votre formule annuelle à 55 € avec licence Lecteur Premium offerte sur Tizen et webOS.",
+    href: "/guides/abonnement-iptv-12-mois-smart-tv/",
+    badge: "Guide Smart TV",
+    icon: Sparkles
+  },
+  {
+    title: "IPTV 4K UHD 60 FPS : Débit, Fibre & Réglages",
+    desc: "Tout savoir sur le vrai 4K HEVC 60 FPS sans coupure, le débit recommandé et l'Anti-Freeze 9.8™.",
+    href: "/guides/iptv-uhd-4k-60fps-france/",
+    badge: "Qualité 4K",
+    icon: Zap
+  },
+  {
+    title: "Meilleur IPTV 2026 : Classement & Comparatif",
+    desc: "Notre baromètre indépendant face à King IPTV, Premier IPTV, AcheterIPTVPro et aux bouquets TV.",
+    href: "/meilleur-iptv/",
+    badge: "Comparatif",
+    icon: Trophy
+  },
+  {
+    title: "Renouvellement Abonnement IPTV Sans Perdre vos Favoris",
+    desc: "Comment prolonger votre ligne IPTV en 2 minutes tout en conservant vos listes et votre application.",
+    href: "/guides/renouvellement-abonnement-iptv/",
+    badge: "Renouvellement",
+    icon: RefreshCw
+  },
+  {
+    title: "Abonnement IPTV au Meilleur Prix : Éviter les Arnaques",
+    desc: "Comparatif des formules 1, 3, 6 et 12 mois pour choisir un serveur fiable dès 4,58 €/mois.",
+    href: "/guides/abonnement-iptv-au-meilleur-prix-france/",
+    badge: "Guide d'Achat",
+    icon: ShieldCheck
+  }
+];
+---
+
+<section id="guides-populaires" class="py-20 md:py-24 bg-[#090A12] border-t border-white/[0.06]" aria-labelledby="guides-hub-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0055D4]/15 border border-[#0055D4]/30 text-[#60A5FA] text-xs font-bold uppercase tracking-wider mb-4">
+          <BookOpen class="w-3.5 h-3.5" />
+          <span>Guides & Comparatifs Experts</span>
+        </div>
+        <h2 id="guides-hub-heading" class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          Tout Savoir Avant de Choisir Votre <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#FFFFFF] to-[#F87171]">IPTV Abonnement</span>
+        </h2>
+      </div>
+      <a
+        href="/guides/"
+        class="inline-flex items-center gap-2 text-sm font-bold text-[#60A5FA] hover:text-white transition-colors"
+      >
+        <span>Voir tous nos guides & tutoriels</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {featuredResources.map((item) => {
+        const Icon = item.icon;
+        return (
+          <a
+            href={item.href}
+            class="group rounded-2xl bg-[#111322] hover:bg-[#15182B] border border-white/[0.08] hover:border-[#0055D4]/50 p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0055D4]/15 text-[#60A5FA] border border-[#0055D4]/25">
+                  <Icon class="w-3.5 h-3.5" />
+                  {item.badge}
+                </span>
+                <ArrowRight class="w-4 h-4 text-gray-500 group-hover:text-[#60A5FA] group-hover:translate-x-1 transition-all" />
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-[#60A5FA] transition-colors mb-2 leading-snug">
+                {item.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                {item.desc}
+              </p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</section>

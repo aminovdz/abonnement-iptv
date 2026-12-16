@@ -9,6 +9,7 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
+  lang?: string;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   publishedTime,
   modifiedTime,
   noindex = false,
+  lang = 'fr',
 } = Astro.props;
 
 const defaultKeywords = "abonnement iptv, iptv abonnement, iptv premium, code iptv, abonnement iptv 12 mois, iptv france, meilleur iptv, iptv sans coupure, streaming 4k, iptv smart tv, cle tv 4k iptv";
@@ -35,20 +37,38 @@ if (!rawCanonical.endsWith('/') && !rawCanonical.split('/').pop()?.includes('.')
 }
 const fullCanonicalURL = rawCanonical;
 const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
+const isEnglish = lang.startsWith('en');
+const isHomepage = fullCanonicalURL === `${siteUrl}/`;
+const ogLocale = isEnglish ? 'en_US' : 'fr_FR';
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-<meta name="generator" content="Astro v5.3" />
 <meta name="theme-color" content="#090A10" />
 <meta name="color-scheme" content="dark" />
 
 <!-- SEO Canonical & Hreflang Tags -->
 <link rel="canonical" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="fr-FR" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="fr" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+{isEnglish ? (
+  <>
+    <link rel="alternate" hreflang="en" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="fr" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+  </>
+) : isHomepage ? (
+  <>
+    <link rel="alternate" hreflang="fr-FR" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="fr" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/french-iptv/`} />
+    <link rel="alternate" hreflang="x-default" href={fullCanonicalURL} />
+  </>
+) : (
+  <>
+    <link rel="alternate" hreflang="fr-FR" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="fr" href={fullCanonicalURL} />
+  </>
+)}
 
 <!-- Custom Favicon & Device Icons (No default Astro icons) -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -76,7 +96,7 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:site_name" content="Abonnement IPTV France" />
-<meta property="og:locale" content="fr_FR" />
+<meta property="og:locale" content={ogLocale} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 

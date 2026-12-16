@@ -10,6 +10,7 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import SupportedDevices from '../components/SupportedDevices.astro';
 import LiveScores from '../components/LiveScores.astro';
 import CitiesList from '../components/CitiesList.astro';
+import HomeGuidesHub from '../components/HomeGuidesHub.astro';
 import ContactForm from '../components/ContactForm.astro';
 import FAQSection from '../components/FAQSection.astro';
 import CTASection from '../components/CTASection.astro';
@@ -25,20 +26,21 @@ const currentYear = new Date().getFullYear();
 ---
 
 <Layout
-  title={`Abonnement IPTV France ${currentYear} — Meilleur Service Streaming 4K Sans Coupure`}
-  description="Découvrez le meilleur abonnement IPTV en France. Streaming stable en 4K/8K à 60 FPS, technologie Anti-Freeze 9.8™, activation en 2 minutes et support 24/7 sur WhatsApp."
+  title={`Abonnement IPTV France ${currentYear} : 4K Sans Coupure dès 8 €`}
+  description="Abonnement IPTV France stable en 4K/8K 60 FPS avec Anti-Freeze 9.8™. Formule 12 mois à 55 € + lecteur offert, activation 2 min et essai 24h."
   keywords={[
     'abonnement iptv',
     'iptv abonnement',
+    'abonnements iptv',
+    'france iptv',
     'iptv france',
     'iptv premium',
-    'code iptv',
     'abonnement iptv 12 mois',
     'meilleur iptv',
-    'iptv sans coupure',
-    'iptv ligue 1'
+    'iptv sans coupure'
   ]}
   canonicalURL="https://abonnement-iptv.cloud/"
+  includeProductSchema={true}
 >
   <!-- Sticky Global Navigation -->
   <StickyHeader currentPath="/" />
@@ -71,6 +73,9 @@ const currentYear = new Date().getFullYear();
 
     <!-- 8. Programmatic Local SEO (10 French Metropolises) -->
     <CitiesList />
+
+    <!-- 9. Guides & Comparisons Internal Linking Hub -->
+    <HomeGuidesHub />
 
     <!-- 10. Direct Contact Channels & Interactive Form -->
     <ContactForm />

@@ -22,9 +22,70 @@ export async function getStaticPaths() {
   const comparisons = [
     {
       brandSlug: "abonnement-iptv",
+      competitorSlug: "king-iptv",
+      competitorName: "King IPTV",
+      title: `King IPTV Avis ${currentYear} vs Abonnement IPTV France`,
+      metaDescription: `King IPTV avis et comparatif ${currentYear} : stabilité 4K, prix 12 mois (55 € vs 70 €+), clones à éviter et meilleure alternative IPTV sans coupure.`,
+      headline: "Abonnement IPTV vs King IPTV",
+      subtitle: "Avis objectif sur King IPTV en France : stabilité aux heures de pointe, risques de sites clones et comparaison directe avec notre formule 55 €/an.",
+      verdict: "King IPTV est l'un des noms les plus recherchés en France, mais sa popularité a engendré des dizaines de revendeurs clones aux performances très inégales (serveurs saturés en Ligue 1, absence de support WhatsApp fiable et tarifs souvent entre 65 € et 85 € sans lecteur). Avec Abonnement IPTV France à 55 €/an tout inclus (Lecteur Premium offert + Anti-Freeze 9.8™ + garantie 24h), vous optez pour une infrastructure officielle, transparente et stable à 60 FPS.",
+      criteria: [
+        { name: "Prix Formule 12 Mois", us: "55 € fixe (soit ~4,58 €/mois)", them: "65 € à 85 € selon le revendeur", winner: "us" },
+        { name: "Authenticité & Serveurs", us: "Infrastructure officielle 10 Gbps dédiée", them: "Nombreux sites clones non officiels", winner: "us" },
+        { name: "Technologie Anti-Coupure", us: "Anti-Freeze 9.8™ + redondance CDN", them: "Stabilité variable les soirs de match", winner: "us" },
+        { name: "Qualité Flux Sport (Ligue 1 / UCL)", us: "4K UHD & 60 FPS natif", them: "Full HD / 4K parfois compressé", winner: "us" },
+        { name: "Lecteur Smart TV Offert", us: "Inclus gratuitement (valeur 15 €)", them: "Licence application en supplément", winner: "us" },
+        { name: "Support Client Français", us: "WhatsApp direct 7j/7 (< 3 min)", them: "Support email ou ticket aléatoire", winner: "us" },
+        { name: "Garantie & Test 24h", us: "Essai 24h + Remboursement 24h garanti", them: "Rarement remboursé après achat", winner: "us" }
+      ],
+      faqs: [
+        {
+          q: "King IPTV est-il fiable en France en 2026 ?",
+          a: "Le principal problème de King IPTV réside dans la multiplication de sites miroirs utilisant son nom avec des serveurs bas de gamme. Résultat : qualité très aléatoire et coupures fréquentes lors des matchs de Ligue 1 ou de Ligue des Champions."
+        },
+        {
+          q: "Quelle est la meilleure alternative à King IPTV ?",
+          a: "Notre abonnement IPTV France à 55 €/an constitue une alternative directe plus stable : serveurs européens 10 Gbps, protocole Anti-Freeze 9.8™, Lecteur Premium inclus pour Smart TV et support WhatsApp en français en moins de 3 minutes."
+        },
+        {
+          q: "Puis-je passer de King IPTV à votre service sans changer d'application ?",
+          a: "Oui. Si vous utilisez déjà IBO Player, TiviMate ou IPTV Smarters Pro sur votre Smart TV ou boîtier Android, il suffit d'entrer vos nouveaux identifiants Xtream Codes reçus en 2 minutes."
+        }
+      ]
+    },
+    {
+      brandSlug: "abonnement-iptv",
+      competitorSlug: "premier-iptv",
+      competitorName: "Premier IPTV",
+      title: `Premier IPTV Avis ${currentYear} vs Abonnement IPTV France`,
+      metaDescription: `Comparatif Premier IPTV vs Abonnement IPTV France (${currentYear}) : qualité 4K 60 FPS, anti-freeze, prix annuel 55 € et support WhatsApp en français.`,
+      headline: "Abonnement IPTV vs Premier IPTV",
+      subtitle: "Comparaison complète entre Premier IPTV et notre offre 4K UHD : bande passante dédiée, zapping rapide et rapport qualité/prix sur 12 mois.",
+      verdict: "Premier IPTV propose un catalogue convenable en HD, mais ses tarifs annuels plus élevés (70 € à 85 €) et ses ralentissements récurrents sur les flux 4K 60 FPS pénalisent les amateurs de sport en direct. Abonnement IPTV France offre un meilleur niveau technique pour 55 €/an tout compris, avec licence lecteur offerte et activation instantanée sur WhatsApp.",
+      criteria: [
+        { name: "Prix Abonnement 12 Mois", us: "55 € tout compris (~4,58 €/mois)", them: "70 € à 85 € / an", winner: "us" },
+        { name: "Fluidité 4K 60 FPS Sport", us: "Natif 60 FPS sans saccades", them: "Majoritairement 30 FPS / HD", winner: "us" },
+        { name: "Anti-Freeze & Zapping", us: "Anti-Freeze 9.8™ + zapping < 0,8s", them: "Temps de chargement 2 à 5s", winner: "us" },
+        { name: "Lecteur Smart TV Inclus", us: "Offert avec les formules 6 & 12 mois", them: "Non inclus", winner: "us" },
+        { name: "Replay & Guide EPG France", us: "Replay 7 jours complet + EPG FR", them: "EPG partiel sur chaînes françaises", winner: "us" },
+        { name: "Assistance WhatsApp 7j/7", us: "Techniciens francophones < 3 min", them: "Réponse email sous 24 à 48h", winner: "us" }
+      ],
+      faqs: [
+        {
+          q: "Quelle différence entre Premier IPTV et Abonnement IPTV France ?",
+          a: "La différence se voit immédiatement sur les retransmissions sportives en 4K 60 FPS, le prix annuel (55 € avec lecteur offert contre 70 €+ chez Premier IPTV) et la réactivité du support francophone sur WhatsApp."
+        },
+        {
+          q: "Puis-je tester votre service avant de quitter Premier IPTV ?",
+          a: "Oui, vous pouvez demander un essai 24h via WhatsApp ou démarrer avec notre formule 1 Mois découverte à 8 € sans engagement pour comparer directement sur votre téléviseur."
+        }
+      ]
+    },
+    {
+      brandSlug: "abonnement-iptv",
       competitorSlug: "acheteriptvpro",
       competitorName: "AcheterIPTVPro",
-      title: `Abonnement IPTV vs AcheterIPTVPro : Le Grand Comparatif ${currentYear}`,
+      title: `Abonnement IPTV vs AcheterIPTVPro : Comparatif ${currentYear}`,
       metaDescription: "Comparatif complet entre Abonnement IPTV et AcheterIPTVPro. Stabilité Anti-Freeze, prix annuel (55€ vs 75€+), qualité 4K et support WhatsApp. Qui choisir ?",
       headline: "Abonnement IPTV vs AcheterIPTVPro",
       subtitle: "Découvrez pourquoi notre service offre une stabilité supérieure, un prix plus juste (55 €/an) et une assistance client réactive 24/7 en français.",
@@ -54,7 +115,7 @@ export async function getStaticPaths() {
       brandSlug: "abonnement-iptv",
       competitorSlug: "abonnementsiptv-premium",
       competitorName: "Abonnements IPTV Premium",
-      title: "Abonnement IPTV vs Abonnements IPTV Premium : Quel est le Meilleur Choix ?",
+      title: `Abonnement IPTV vs Abonnements IPTV Premium (${currentYear})`,
       metaDescription: "Test et avis comparatif : Abonnement IPTV face à Abonnements IPTV Premium. Serveurs fibre 10 Gbps, replay 7j, prix et qualité d'image. Comparatif objectif.",
       headline: "Abonnement IPTV vs Abonnements IPTV Premium",
       subtitle: "Analyse détaillée des performances, de la disponibilité des flux en direct et de la qualité du support technique.",
@@ -109,7 +170,7 @@ export async function getStaticPaths() {
       brandSlug: "abonnement-iptv",
       competitorSlug: "cable-traditionnel",
       competitorName: "Bouquets TV Traditionnels & Câble",
-      title: "Abonnement IPTV vs Bouquets TV Traditionnels : Économisez 900 € par An",
+      title: `IPTV vs Bouquets TV & Câble : Économisez 940 €/an`,
       metaDescription: "Pourquoi payer plus de 1 000 €/an en cumulant plusieurs bouquets payants ? Découvrez la solution tout-en-un à 55 €/an, sans engagement et en 4K UHD.",
       headline: "Abonnement IPTV vs Bouquets TV Traditionnels",
       subtitle: "Halte aux abonnements multiples et aux hausses de tarifs abusives. Accédez à tous vos programmes préférés réunis au même endroit.",
@@ -148,61 +209,40 @@ const { comp } = Astro.props;
 const currentYear = new Date().getFullYear();
 
 // Comparison Schema
-const comparisonSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": comp.title,
-  "description": comp.metaDescription,
-  "url": `https://abonnement-iptv.cloud/compare/${comp.brandSlug}-vs-${comp.competitorSlug}/`,
-  "mainEntity": {
-    "@type": "Product",
-    "name": "Abonnement IPTV France 12 Mois",
-    "offers": {
-      "@type": "Offer",
-      "price": "55.00",
-      "priceCurrency": "EUR",
-      "validFrom": `${currentYear}-01-01`,
-      "priceValidUntil": `${currentYear}-12-31`,
-      "availability": "https://schema.org/InStock",
-      "url": "https://abonnement-iptv.cloud/abonnement-iptv-12-mois/",
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": {
-          "@type": "MonetaryAmount",
-          "value": "0.00",
-          "currency": "EUR"
-        },
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": "FR"
-        },
-        "deliveryTime": {
-          "@type": "ShippingDeliveryTime",
-          "handlingTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 0,
-            "maxValue": 0,
-            "unitCode": "DAY"
-          },
-          "transitTime": {
-            "@type": "QuantitativeValue",
-            "minValue": 0,
-            "maxValue": 0,
-            "unitCode": "DAY"
-          }
-        }
-      },
-      "hasMerchantReturnPolicy": {
-        "@type": "MerchantReturnPolicy",
-        "applicableCountry": "FR",
-        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-        "merchantReturnDays": 1,
-        "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/FreeReturn"
+const comparisonSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": comp.title,
+    "description": comp.metaDescription,
+    "url": `https://abonnement-iptv.cloud/compare/${comp.brandSlug}-vs-${comp.competitorSlug}/`,
+    "mainEntity": {
+      "@type": "Product",
+      "name": "Abonnement IPTV France 12 Mois",
+      "offers": {
+        "@type": "Offer",
+        "price": "55.00",
+        "priceCurrency": "EUR",
+        "validFrom": `${currentYear}-01-01`,
+        "priceValidUntil": `${currentYear + 1}-12-31`,
+        "availability": "https://schema.org/InStock",
+        "url": "https://abonnement-iptv.cloud/abonnement-iptv-12-mois/"
       }
     }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": comp.faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
   }
-};
+];
 ---
 
 <Layout
