@@ -8,7 +8,7 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "deploy": "CLOUDFLARE_ACCOUNT_ID=392d394e18fb1dd4fd3873e10fc86a73 wrangler pages deploy dist --project-name=abonnement-iptv --branch=main",
+    "deploy": "CLOUDFLARE_ACCOUNT_ID=f6dafb782b742711fbf3d0bdcd162ab3 wrangler pages deploy dist --project-name=abonnement-iptv --branch=main",
     "astro": "astro"
   },
   "dependencies": {
